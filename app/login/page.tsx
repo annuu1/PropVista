@@ -3,6 +3,7 @@
 import { signIn } from "next-auth/react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import type { Route } from "next";
 import type { FormEvent } from "react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -31,7 +32,8 @@ export default function LoginPage() {
     const sessionResponse = await fetch("/api/auth/session");
     const session = await sessionResponse.json();
     const target = next !== "/" ? next : session?.user?.role === "ADMIN" ? "/admin" : "/";
-    router.push(target as any);
+    router.push(target as Route);
+
     router.refresh();
   }
 

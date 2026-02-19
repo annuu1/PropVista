@@ -31,7 +31,7 @@ export default function LoginPage() {
     const sessionResponse = await fetch("/api/auth/session");
     const session = await sessionResponse.json();
     const target = next !== "/" ? next : session?.user?.role === "ADMIN" ? "/admin" : "/";
-    router.push(target);
+    router.push(target as any);
     router.refresh();
   }
 

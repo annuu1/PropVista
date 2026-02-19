@@ -1,0 +1,55 @@
+"use client";
+
+import type { FormEvent } from "react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+
+export function EnquiryForm({ propertyId }: { propertyId?: string }) {
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    setLoading(true);
+    setMessage(null);
+
+    const response = await fetch("/api/enquiries", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        propertyId,
+        name: formData.get("name"),
+        email: formData.get("email"),
+        phone: formData.get("phone"),
+        message: formData.get("message")
+      })
+    });
+
+    setLoading(false);
+
+    if (!response.ok) {
+      setMessage("Unable to send enquiry. Please retry.");
+      return;
+    }
+
+    setMessage("Enquiry submitted successfully. Our team will contact you shortly.");
+    event.currentTarget.reset();
+  }
+
+  return (
+    <form className="space-y-3 rounded-2xl border border-brand-100 bg-white p-5" onSubmit={onSubmit}>
+      <h3 className="text-lg font-semibold">Request Property Call Back</h3>
+      <Input name="name" placeholder="Full Name" required />
+      <Input type="email" name="email" placeholder="Email Address" required />
+      <Input name="phone" placeholder="Phone Number" required />
+      <Textarea name="message" placeholder="Tell us your requirement" rows={4} required />
+      <Button type="submit" className="w-full" disabled={loading}>
+        {loading ? "Sending..." : "Send Enquiry"}
+      </Button>
+      {message && <p className="text-sm text-brand-700">{message}</p>}
+    </form>
+  );
+}

@@ -14,7 +14,7 @@ export async function Header() {
         </Link>
         <nav className="hidden items-center gap-5 text-sm text-brand-700 md:flex">
           {NAV_LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className="hover:text-brand-900">
+            <Link key={link.label} href={link.href} className="hover:text-brand-900">
               {link.label}
             </Link>
           ))}

@@ -8,4 +8,4 @@ export const NAV_LINKS = [
   { href: "/seo/jaipur-real-estate", label: "Jaipur Real Estate" },
   { href: "/seo/jagatpura-properties", label: "Jagatpura" },
   { href: "/contact", label: "Contact" }
-];
+] as const;

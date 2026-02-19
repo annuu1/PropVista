@@ -20,7 +20,7 @@ export function Testimonials() {
       <div className="mt-6 grid gap-5 md:grid-cols-3">
         {testimonials.map((item) => (
           <article key={item.name} className="rounded-xl border border-brand-100 bg-white p-5">
-            <p className="text-sm text-brand-700">"{item.text}"</p>
+            <p className="text-sm text-brand-700">{item.text}</p>
             <p className="mt-4 text-sm font-semibold">{item.name}</p>
           </article>
         ))}

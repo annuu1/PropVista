@@ -20,7 +20,7 @@ export function AdminNav() {
       <h2 className="mb-4 text-lg font-semibold">Admin Panel</h2>
       <nav className="space-y-2">
         {links.map((link) => (
-          <Link key={link.href} href={link.href} className="block rounded-md px-3 py-2 text-sm text-brand-700 hover:bg-brand-50">
+          <Link key={link.label} href={link.href} className="block rounded-md px-3 py-2 text-sm text-brand-700 hover:bg-brand-50">
             {link.label}
           </Link>
         ))}

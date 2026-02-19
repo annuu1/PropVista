@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { Route } from "next";
 
-export function Breadcrumbs({ items }: { items: Array<{ label: string; href?: string }> }) {
+export function Breadcrumbs({ items }: { items: Array<{ label: string; href?: Route }> }) {
   return (
     <nav aria-label="Breadcrumb" className="text-sm text-brand-700">
       <ol className="flex flex-wrap items-center gap-2">

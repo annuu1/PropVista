@@ -1,9 +1,15 @@
 import Link from "next/link";
+import { Route } from "next";
 
-const links = [
+interface NavLink {
+  href: Route | URL;
+  label: string;
+}
+
+const links: NavLink[] = [
   { href: "/admin", label: "Overview" },
   { href: "/admin/properties", label: "Properties" },
-  { href: "/admin/properties/new", label: "Add Property" },
+  { href: "/admin/properties/new" as Route, label: "Add Property" },
   { href: "/admin/enquiries", label: "Enquiries" },
   { href: "/admin/users", label: "Users" }
 ];

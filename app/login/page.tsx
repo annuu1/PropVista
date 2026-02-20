@@ -1,66 +1,12 @@
-"use client";
-
-import { signIn } from "next-auth/react";
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import type { Route } from "next";
-import type { FormEvent } from "react";
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Suspense } from "react";
+import LoginForm from "@/components/forms/login-form";
 
 export default function LoginPage() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const next = searchParams.get("next") || "/";
-  const [error, setError] = useState<string | null>(null);
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const response = await signIn("credentials", {
-      email: formData.get("email"),
-      password: formData.get("password"),
-      redirect: false
-    });
-
-    if (response?.error) {
-      setError("Invalid credentials");
-      return;
-    }
-
-    const sessionResponse = await fetch("/api/auth/session");
-    const session = await sessionResponse.json();
-    const target = next !== "/" ? next : session?.user?.role === "ADMIN" ? "/admin" : "/";
-    router.push(target as Route);
-
-    router.refresh();
-  }
-
   return (
     <section className="section-wrap mt-14 max-w-md">
-      <div className="rounded-2xl border border-brand-100 bg-white p-6">
-        <h1 className="text-2xl font-bold">Login</h1>
-        <form className="mt-5 space-y-3" onSubmit={handleSubmit}>
-          <Input name="email" type="email" placeholder="Email" required />
-          <Input name="password" type="password" placeholder="Password" required />
-          {error && <p className="text-sm text-red-600">{error}</p>}
-          <Button className="w-full" type="submit">Login</Button>
-          {process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED === "true" && (
-            <Button
-              className="w-full"
-              type="button"
-              variant="outline"
-              onClick={() => signIn("google", { callbackUrl: next })}
-            >
-              Continue with Google
-            </Button>
-          )}
-          <p className="text-sm text-brand-700">
-            New user? <Link href="/register" className="font-semibold text-brand-900">Create account</Link>
-          </p>
-        </form>
-      </div>
+      <Suspense fallback={<div>Loading...</div>}>
+        <LoginForm />
+      </Suspense>
     </section>
   );
 }

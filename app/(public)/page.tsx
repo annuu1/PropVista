@@ -5,6 +5,8 @@ import { PropertyGrid } from "@/components/properties/property-grid";
 import { AreaGuide } from "@/components/seo/area-guide";
 import { getFeaturedProperties } from "@/lib/properties";
 
+export const dynamic = "force-dynamic";
+
 export default async function HomePage() {
   const featured = await getFeaturedProperties();
 

@@ -7,6 +7,16 @@ const protectedPaths = ["/favorites"];
 
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
+  
+  // Skip middleware for static files and Next.js internals
+  if (
+    pathname.startsWith("/_next") ||
+    pathname.startsWith("/api/auth") ||
+    pathname.includes(".")
+  ) {
+    return NextResponse.next();
+  }
+  
   const token = await getToken({ req: request, secret: process.env.NEXTAUTH_SECRET });
 
   const isProtected = protectedPaths.some((path) => pathname.startsWith(path));
@@ -19,6 +29,7 @@ export async function middleware(request: NextRequest) {
   }
 
   if (isAdmin && (!token || token.role !== "ADMIN")) {
+    console.log("Admin access denied - token:", token, "pathname:", pathname);
     return NextResponse.redirect(new URL("/", request.url));
   }
 
@@ -26,5 +37,9 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/favorites/:path*", "/admin/:path*", "/api/upload"]
+  matcher: [
+    "/favorites/:path*",
+    "/admin/:path*",
+    "/api/upload/:path*"
+  ]
 };

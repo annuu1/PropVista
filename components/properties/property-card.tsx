@@ -26,9 +26,9 @@ export function PropertyCard({ property }: PropertyCardProps) {
   const image = property.images[0]?.url || "https://images.unsplash.com/photo-1568605114967-8130f3a36994";
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-card">
+    <article className="group overflow-hidden rounded-2xl border border-white/60 bg-white/85 shadow-card backdrop-blur transition hover:-translate-y-1 hover:shadow-xl">
       <Link href={`/properties/${property.slug}`} className="relative block h-56">
-        <Image src={image} alt={property.images[0]?.alt || property.title} fill className="object-cover" sizes="(max-width: 768px) 100vw, 33vw" />
+        <Image src={image} alt={property.images[0]?.alt || property.title} fill className="object-cover transition duration-500 group-hover:scale-105" sizes="(max-width: 768px) 100vw, 33vw" />
         {property.featured && <Badge className="absolute left-3 top-3 bg-accent-500 text-white">Featured</Badge>}
       </Link>
       <div className="space-y-3 p-4">

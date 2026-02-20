@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/footer";
+import { LeadCapturePopup } from "@/components/forms/lead-capture-popup";
 import { Header } from "@/components/header";
 import { Providers } from "@/components/providers";
 import { localBusinessSchema } from "@/lib/seo";
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Header />
           <main>{children}</main>
           <Footer />
+          <LeadCapturePopup />
         </Providers>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
       </body>

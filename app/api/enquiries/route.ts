@@ -31,7 +31,11 @@ export async function POST(request: Request) {
   const parsed = enquirySchema.safeParse(payload);
 
   if (!parsed.success) {
-    return NextResponse.json({ error: parsed.error.flatten().formErrors[0] || "Invalid enquiry" }, { status: 400 });
+    const flattened = parsed.error.flatten();
+    return NextResponse.json(
+      { error: flattened.formErrors[0] || "Validation failed", fieldErrors: flattened.fieldErrors },
+      { status: 400 }
+    );
   }
 
   const session = await getSession();

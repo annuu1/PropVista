@@ -5,6 +5,8 @@ import { SearchFilters } from "@/components/properties/search-filters";
 import { buildMetadata } from "@/lib/seo";
 import { getProperties } from "@/lib/properties";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = buildMetadata({
   title: "Properties in Jaipur Rajasthan | PropVista",
   description: "Browse verified flats, plots, villas, and commercial properties in Jaipur with dedicated Jagatpura inventory.",

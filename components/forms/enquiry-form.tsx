@@ -9,12 +9,14 @@ import { Textarea } from "@/components/ui/textarea";
 export function EnquiryForm({ propertyId }: { propertyId?: string }) {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     setLoading(true);
     setMessage(null);
+    setFieldErrors({});
 
     const response = await fetch("/api/enquiries", {
       method: "POST",
@@ -30,8 +32,11 @@ export function EnquiryForm({ propertyId }: { propertyId?: string }) {
 
     setLoading(false);
 
+    const data = await response.json();
+
     if (!response.ok) {
-      setMessage("Unable to send enquiry. Please retry.");
+      setFieldErrors(data?.fieldErrors || {});
+      setMessage(data?.error || "Unable to send enquiry. Please retry.");
       return;
     }
 
@@ -43,9 +48,13 @@ export function EnquiryForm({ propertyId }: { propertyId?: string }) {
     <form className="space-y-3 rounded-2xl border border-brand-100 bg-white p-5" onSubmit={onSubmit}>
       <h3 className="text-lg font-semibold">Request Property Call Back</h3>
       <Input name="name" placeholder="Full Name" required />
+      {fieldErrors.name?.[0] && <p className="text-xs text-red-600">{fieldErrors.name[0]}</p>}
       <Input type="email" name="email" placeholder="Email Address" required />
+      {fieldErrors.email?.[0] && <p className="text-xs text-red-600">{fieldErrors.email[0]}</p>}
       <Input name="phone" placeholder="Phone Number" required />
+      {fieldErrors.phone?.[0] && <p className="text-xs text-red-600">{fieldErrors.phone[0]}</p>}
       <Textarea name="message" placeholder="Tell us your requirement" rows={4} required />
+      {fieldErrors.message?.[0] && <p className="text-xs text-red-600">{fieldErrors.message[0]}</p>}
       <Button type="submit" className="w-full" disabled={loading}>
         {loading ? "Sending..." : "Send Enquiry"}
       </Button>

@@ -39,7 +39,11 @@ export async function POST(request: Request) {
   const parsed = propertySchema.safeParse(payload);
 
   if (!parsed.success) {
-    return NextResponse.json({ error: parsed.error.flatten().formErrors[0] || "Invalid property data" }, { status: 400 });
+    const flattened = parsed.error.flatten();
+    return NextResponse.json(
+      { error: flattened.formErrors[0] || "Validation failed", fieldErrors: flattened.fieldErrors },
+      { status: 400 }
+    );
   }
 
   const slug = await generateUniquePropertySlug(parsed.data.title);

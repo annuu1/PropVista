@@ -29,7 +29,7 @@ export function SearchFilters() {
   };
 
   return (
-    <form onSubmit={submit} className="grid gap-3 rounded-xl border border-brand-100 bg-white p-4 md:grid-cols-6">
+    <form onSubmit={submit} className="glass-panel grid gap-3 rounded-2xl p-4 md:grid-cols-6">
       <Input placeholder="Jagatpura, Jaipur" value={q} onChange={(e) => setQ(e.target.value)} className="md:col-span-2" />
       <select value={type} onChange={(e) => setType(e.target.value)} className="rounded-md border border-brand-100 px-3 py-2 text-sm">
         <option value="">Type</option>

@@ -5,11 +5,13 @@ import { SITE_URL } from "@/lib/constants";
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const baseUrl = SITE_URL.replace(/\/$/, "");
+
   const properties = await prisma.property.findMany({
-    select: { slug: true, updatedAt: true }
+    select: { slug: true, updatedAt: true },
   });
 
-  const staticRoutes = [
+  const staticPaths = [
     "",
     "/properties",
     "/contact",
@@ -17,19 +19,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/seo/jagatpura-properties",
     "/seo/flats-in-jagatpura",
     "/seo/plots-in-jagatpura",
-    "/seo/residential-properties-jaipur"
-  ].map((path) => ({
-    url: `${SITE_URL}${path}`,
+    "/seo/residential-properties-jaipur",
+  ];
+
+  const staticRoutes = staticPaths.map((path) => ({
+    url: `${baseUrl}${path}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
-    priority: path === "" ? 1 : 0.8
+    priority: path === "" ? 1 : 0.8,
   }));
 
   const propertyRoutes = properties.map((property) => ({
-    url: `${SITE_URL}/properties/${property.slug}`,
+    url: `${baseUrl}/properties/${property.slug}`,
     lastModified: property.updatedAt,
     changeFrequency: "daily" as const,
-    priority: 0.9
+    priority: 0.9,
   }));
 
   return [...staticRoutes, ...propertyRoutes];

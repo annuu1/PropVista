@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   const staticPaths = [
-    "",
+    "/",
     "/buy",
     "/rent",
     "/projects",
@@ -26,10 +26,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   const staticRoutes = staticPaths.map((path) => ({
-    url: `${baseUrl}${path}`,
+    url: path === "/" ? `${baseUrl}/` : `${baseUrl}${path}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
-    priority: path === "" ? 1 : 0.8,
+    priority: path === "/" ? 1 : 0.8,
   }));
 
   const propertyRoutes = properties.map((property) => ({

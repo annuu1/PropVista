@@ -1,4 +1,4 @@
-import { Prisma, PropertyType } from "@prisma/client";
+import { ListingPurpose, PossessionStatus, Prisma, PropertyType } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 
 export type PropertyFilters = {
@@ -22,11 +22,16 @@ export async function getProperties(filters: PropertyFilters = {}) {
     rent: [PropertyType.FLAT, PropertyType.VILLA, PropertyType.COMMERCIAL],
     projects: [PropertyType.FLAT, PropertyType.VILLA, PropertyType.COMMERCIAL]
   };
+  const intentPurposeMap: Record<NonNullable<PropertyFilters["intent"]>, ListingPurpose> = {
+    buy: ListingPurpose.SALE,
+    rent: ListingPurpose.RENT,
+    projects: ListingPurpose.SALE
+  };
 
-  const possessionKeywordMap: Record<NonNullable<PropertyFilters["possession"]>, string[]> = {
-    "new-launches": ["new launch", "newly launched", "launching soon"],
-    "under-construction": ["under construction", "under-construction", "ongoing project"],
-    "ready-to-move": ["ready to move", "ready-to-move", "immediate possession"]
+  const possessionEnumMap: Record<NonNullable<PropertyFilters["possession"]>, PossessionStatus> = {
+    "new-launches": PossessionStatus.NEW_LAUNCH,
+    "under-construction": PossessionStatus.UNDER_CONSTRUCTION,
+    "ready-to-move": PossessionStatus.READY_TO_MOVE
   };
 
   const furnishingAmenityMap: Record<NonNullable<PropertyFilters["furnishing"]>, string[]> = {
@@ -35,13 +40,7 @@ export async function getProperties(filters: PropertyFilters = {}) {
     unfurnished: ["unfurnished"]
   };
 
-  const possessionWhere = filters.possession
-    ? {
-        OR: possessionKeywordMap[filters.possession].map((keyword) => ({
-          OR: [{ title: { contains: keyword, mode: "insensitive" as const } }, { description: { contains: keyword, mode: "insensitive" as const } }]
-        }))
-      }
-    : {};
+  const possessionWhere = filters.possession ? { possessionStatus: possessionEnumMap[filters.possession] } : {};
 
   const categoryWhere =
     filters.category === "pg-hostel"
@@ -57,6 +56,7 @@ export async function getProperties(filters: PropertyFilters = {}) {
 
   const where: Prisma.PropertyWhereInput = {
     ...(filters.intent ? { propertyType: { in: intentTypeMap[filters.intent] } } : {}),
+    ...(filters.intent ? { listingPurpose: intentPurposeMap[filters.intent] } : {}),
     ...(filters.q
       ? {
           OR: [

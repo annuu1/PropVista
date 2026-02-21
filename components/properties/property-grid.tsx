@@ -13,6 +13,11 @@ export function PropertyGrid({
     bhk: number | null;
     sizeSqft: number | null;
     propertyType: "FLAT" | "PLOT" | "VILLA" | "COMMERCIAL";
+    listingPurpose: "SALE" | "RENT";
+    possessionStatus: "NEW_LAUNCH" | "UNDER_CONSTRUCTION" | "READY_TO_MOVE" | null;
+    isReraVerified: boolean;
+    manualTags: string[];
+    priceLabel: string | null;
     featured: boolean;
     images: { url: string; alt: string }[];
   }>;

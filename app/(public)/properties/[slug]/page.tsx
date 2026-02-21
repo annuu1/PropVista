@@ -75,9 +75,17 @@ export default async function PropertyDetailPage({ params }: { params: Promise<{
           </div>
           <div className="rounded-2xl border border-brand-100 bg-white p-6">
             <div className="flex flex-wrap items-center gap-2">
+              <Badge>{property.listingPurpose === "RENT" ? "for rent" : "for sale"}</Badge>
               <Badge>{property.propertyType.toLowerCase()}</Badge>
+              {property.possessionStatus && <Badge>{property.possessionStatus.toLowerCase().replaceAll("_", " ")}</Badge>}
               <Badge>{property.status.toLowerCase()}</Badge>
+              {property.isReraVerified && <Badge>rera</Badge>}
               {property.featured && <Badge className="bg-accent-500 text-white">Featured</Badge>}
+              {property.manualTags?.map((tag) => (
+                <Badge key={tag} className="bg-brand-50 text-brand-700">
+                  {tag}
+                </Badge>
+              ))}
             </div>
             <h1 className="mt-4 text-3xl font-bold">{property.title}</h1>
             <p className="mt-2 text-xl font-semibold text-brand-700">{formatINR(property.price)}</p>

@@ -1,4 +1,4 @@
-import { PropertyStatus, PropertyType } from "@prisma/client";
+import { ListingPurpose, PossessionStatus, PropertyStatus, PropertyType } from "@prisma/client";
 import { z } from "zod";
 
 export const propertySchema = z
@@ -10,7 +10,12 @@ export const propertySchema = z
     city: z.string().min(2, "City is required"),
     locality: z.string().min(2, "Locality is required"),
     fullAddress: z.string().min(10, "Full address must be at least 10 characters"),
+    listingPurpose: z.nativeEnum(ListingPurpose).default(ListingPurpose.SALE),
     propertyType: z.nativeEnum(PropertyType),
+    possessionStatus: z.nativeEnum(PossessionStatus).optional().nullable(),
+    isReraVerified: z.boolean().default(false),
+    manualTags: z.array(z.string().min(2).max(20)).max(6, "Maximum 6 manual tags are allowed").default([]),
+    priceLabel: z.string().max(25, "Price label should be 25 characters max").optional().nullable(),
     bhk: z.coerce.number().int().min(1, "BHK must be at least 1").max(10, "BHK cannot exceed 10").optional().nullable(),
     sizeSqft: z.coerce.number().int().positive("Size must be greater than 0").optional().nullable(),
     amenities: z.array(z.string().min(2)).min(1, "At least one amenity is required"),

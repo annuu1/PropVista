@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo";
 
 export function Footer() {
   return (
     <footer className="mt-20 border-t border-white/60 bg-white/70 backdrop-blur">
       <div className="section-wrap grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <h3 className="text-base font-semibold tracking-tight">PropVista Jaipur</h3>
+          <BrandLogo className="text-base font-semibold tracking-tight" />
           <p className="mt-3 text-sm text-brand-700">Trusted property experts for Jagatpura, Akshay Patra, and all prime Jaipur zones.</p>
         </div>
         <div>

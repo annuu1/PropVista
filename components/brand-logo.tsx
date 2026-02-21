@@ -1,8 +1,9 @@
 import Link from "next/link";
+import type { Route } from "next";
 
 type BrandLogoProps = {
   compact?: boolean;
-  href?: string;
+  href?: Route;
   className?: string;
 };
 

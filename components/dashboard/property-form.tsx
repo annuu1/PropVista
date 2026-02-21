@@ -1,8 +1,9 @@
 "use client";
 
 import { PropertyStatus, PropertyType } from "@prisma/client";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
-import type { FormEvent } from "react";
+import type { ChangeEvent, FormEvent } from "react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -30,11 +31,63 @@ type PropertyFormValues = {
   images: { url: string; alt: string }[];
 };
 
+type UploadedImage = {
+  url: string;
+  alt: string;
+};
+
 export function PropertyForm({ initial }: { initial?: PropertyFormValues }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [uploadError, setUploadError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
+  const [uploadedImages, setUploadedImages] = useState<UploadedImage[]>(
+    initial?.images?.map((img) => ({ url: img.url, alt: img.alt })) || []
+  );
+
+  async function handleImageUpload(event: ChangeEvent<HTMLInputElement>) {
+    const files = event.target.files;
+    if (!files || files.length === 0) return;
+
+    setUploading(true);
+    setUploadError(null);
+
+    const formData = new FormData();
+    Array.from(files).forEach((file) => {
+      formData.append("files", file);
+    });
+
+    const response = await fetch("/api/upload", {
+      method: "POST",
+      body: formData
+    });
+
+    const data = await response.json();
+    setUploading(false);
+
+    if (!response.ok) {
+      setUploadError(data?.error || "Unable to upload image(s)");
+      return;
+    }
+
+    const images = (data?.images || []).map((image: { url: string }) => ({
+      url: image.url,
+      alt: "Property image"
+    }));
+
+    setUploadedImages((prev) => [...prev, ...images]);
+    event.target.value = "";
+  }
+
+  function removeImage(index: number) {
+    setUploadedImages((prev) => prev.filter((_, i) => i !== index));
+  }
+
+  function updateImageAlt(index: number, value: string) {
+    setUploadedImages((prev) => prev.map((img, i) => (i === index ? { ...img, alt: value } : img)));
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -64,14 +117,8 @@ export function PropertyForm({ initial }: { initial?: PropertyFormValues }) {
       featured: formData.get("featured") === "on",
       seoMetaTitle: formData.get("seoMetaTitle") || null,
       seoMetaDescription: formData.get("seoMetaDescription") || null,
-      imageUrls: String(formData.get("imageUrls") || "")
-        .split("\n")
-        .map((item) => item.trim())
-        .filter(Boolean),
-      imageAlts: String(formData.get("imageAlts") || "")
-        .split("\n")
-        .map((item) => item.trim())
-        .filter(Boolean)
+      imageUrls: uploadedImages.map((img) => img.url),
+      imageAlts: uploadedImages.map((img) => img.alt || "Property image")
     };
 
     const response = await fetch(initial?.id ? `/api/properties/${initial.id}` : "/api/properties", {
@@ -89,7 +136,7 @@ export function PropertyForm({ initial }: { initial?: PropertyFormValues }) {
       return;
     }
 
-    router.push("/admin");
+    router.push("/admin/properties");
     router.refresh();
   }
 
@@ -149,10 +196,39 @@ export function PropertyForm({ initial }: { initial?: PropertyFormValues }) {
         <Input name="latitude" defaultValue={initial?.latitude || undefined} placeholder="Latitude" type="number" step="0.000001" />
         <Input name="longitude" defaultValue={initial?.longitude || undefined} placeholder="Longitude" type="number" step="0.000001" />
       </div>
-      <Textarea name="imageUrls" defaultValue={initial?.images.map((img) => img.url).join("\n")} placeholder="Image URLs (one per line)" rows={4} required />
-      {fieldErrors.imageUrls?.[0] && <p className="text-xs text-red-600">{fieldErrors.imageUrls[0]}</p>}
-      <Textarea name="imageAlts" defaultValue={initial?.images.map((img) => img.alt).join("\n")} placeholder="Image alt text (one per line)" rows={3} required />
-      {fieldErrors.imageAlts?.[0] && <p className="text-xs text-red-600">{fieldErrors.imageAlts[0]}</p>}
+
+      <div className="space-y-3 rounded-xl border border-brand-100 bg-brand-50/50 p-4">
+        <div>
+          <p className="text-sm font-semibold text-brand-900">Property Images</p>
+          <p className="text-xs text-brand-700">Upload multiple images. Supported: JPG, PNG, WEBP (max 8MB each).</p>
+        </div>
+        <Input type="file" multiple accept="image/*" onChange={handleImageUpload} />
+        {uploading && <p className="text-xs text-brand-700">Uploading images...</p>}
+        {uploadError && <p className="text-xs text-red-600">{uploadError}</p>}
+        {fieldErrors.imageUrls?.[0] && <p className="text-xs text-red-600">{fieldErrors.imageUrls[0]}</p>}
+        {fieldErrors.imageAlts?.[0] && <p className="text-xs text-red-600">{fieldErrors.imageAlts[0]}</p>}
+
+        {uploadedImages.length > 0 && (
+          <div className="grid gap-3 md:grid-cols-2">
+            {uploadedImages.map((image, index) => (
+              <div key={`${image.url}-${index}`} className="space-y-2 rounded-lg border border-brand-100 bg-white p-3">
+                <div className="relative h-28 overflow-hidden rounded-md">
+                  <Image src={image.url} alt={image.alt || `Property image ${index + 1}`} fill className="object-cover" />
+                </div>
+                <Input
+                  value={image.alt}
+                  onChange={(event) => updateImageAlt(index, event.target.value)}
+                  placeholder={`Alt text for image ${index + 1}`}
+                />
+                <Button type="button" variant="outline" onClick={() => removeImage(index)}>
+                  Remove
+                </Button>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
       <div className="grid gap-4 md:grid-cols-2">
         <Input name="seoMetaTitle" defaultValue={initial?.seoMetaTitle || undefined} placeholder="SEO Meta title" />
         <Input name="seoMetaDescription" defaultValue={initial?.seoMetaDescription || undefined} placeholder="SEO Meta description" />
@@ -177,7 +253,7 @@ export function PropertyForm({ initial }: { initial?: PropertyFormValues }) {
         </ul>
       )}
       {error && <p className="text-sm text-red-600">{error}</p>}
-      <Button type="submit" disabled={loading}>{loading ? "Saving..." : "Save Property"}</Button>
+      <Button type="submit" disabled={loading || uploading}>{loading ? "Saving..." : "Save Property"}</Button>
     </form>
   );
 }

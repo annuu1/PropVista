@@ -3,15 +3,60 @@ import { prisma } from "@/lib/prisma";
 
 export type PropertyFilters = {
   q?: string;
+  city?: string;
+  category?: string;
   locality?: string;
   type?: PropertyType;
+  furnishing?: "furnished" | "semi-furnished" | "unfurnished";
+  possession?: "new-launches" | "under-construction" | "ready-to-move";
+  sort?: "latest" | "price_asc" | "price_desc";
+  intent?: "buy" | "rent" | "projects";
   minPrice?: number;
   maxPrice?: number;
   bhk?: number;
 };
 
 export async function getProperties(filters: PropertyFilters = {}) {
+  const intentTypeMap: Record<NonNullable<PropertyFilters["intent"]>, PropertyType[]> = {
+    buy: [PropertyType.FLAT, PropertyType.VILLA, PropertyType.PLOT, PropertyType.COMMERCIAL],
+    rent: [PropertyType.FLAT, PropertyType.VILLA, PropertyType.COMMERCIAL],
+    projects: [PropertyType.FLAT, PropertyType.VILLA, PropertyType.COMMERCIAL]
+  };
+
+  const possessionKeywordMap: Record<NonNullable<PropertyFilters["possession"]>, string[]> = {
+    "new-launches": ["new launch", "newly launched", "launching soon"],
+    "under-construction": ["under construction", "under-construction", "ongoing project"],
+    "ready-to-move": ["ready to move", "ready-to-move", "immediate possession"]
+  };
+
+  const furnishingAmenityMap: Record<NonNullable<PropertyFilters["furnishing"]>, string[]> = {
+    furnished: ["furnished", "fully furnished"],
+    "semi-furnished": ["semi furnished", "semi-furnished"],
+    unfurnished: ["unfurnished"]
+  };
+
+  const possessionWhere = filters.possession
+    ? {
+        OR: possessionKeywordMap[filters.possession].map((keyword) => ({
+          OR: [{ title: { contains: keyword, mode: "insensitive" as const } }, { description: { contains: keyword, mode: "insensitive" as const } }]
+        }))
+      }
+    : {};
+
+  const categoryWhere =
+    filters.category === "pg-hostel"
+      ? {
+          OR: [
+            { title: { contains: "pg", mode: "insensitive" as const } },
+            { title: { contains: "hostel", mode: "insensitive" as const } },
+            { description: { contains: "pg", mode: "insensitive" as const } },
+            { description: { contains: "hostel", mode: "insensitive" as const } }
+          ]
+        }
+      : {};
+
   const where: Prisma.PropertyWhereInput = {
+    ...(filters.intent ? { propertyType: { in: intentTypeMap[filters.intent] } } : {}),
     ...(filters.q
       ? {
           OR: [
@@ -21,8 +66,10 @@ export async function getProperties(filters: PropertyFilters = {}) {
           ]
         }
       : {}),
+    ...(filters.city ? { city: { equals: filters.city, mode: "insensitive" } } : {}),
     ...(filters.locality ? { locality: { contains: filters.locality, mode: "insensitive" } } : {}),
     ...(filters.type ? { propertyType: filters.type } : {}),
+    ...(filters.furnishing ? { amenities: { hasSome: furnishingAmenityMap[filters.furnishing] } } : {}),
     ...(filters.bhk ? { bhk: filters.bhk } : {}),
     ...(filters.minPrice || filters.maxPrice
       ? {
@@ -32,8 +79,17 @@ export async function getProperties(filters: PropertyFilters = {}) {
           }
         }
       : {}),
+    ...possessionWhere,
+    ...categoryWhere,
     status: "AVAILABLE"
   };
+
+  const orderBy: Prisma.PropertyOrderByWithRelationInput[] =
+    filters.sort === "price_asc"
+      ? [{ price: "asc" }, { createdAt: "desc" }]
+      : filters.sort === "price_desc"
+      ? [{ price: "desc" }, { createdAt: "desc" }]
+      : [{ featured: "desc" }, { createdAt: "desc" }];
 
   return prisma.property.findMany({
     where,
@@ -41,7 +97,7 @@ export async function getProperties(filters: PropertyFilters = {}) {
       images: true,
       _count: { select: { favorites: true } }
     },
-    orderBy: [{ featured: "desc" }, { createdAt: "desc" }]
+    orderBy
   });
 }
 
@@ -82,4 +138,30 @@ export async function getFeaturedProperties() {
     take: 6,
     orderBy: { createdAt: "desc" }
   });
+}
+
+export async function getHeaderLocations() {
+  const rows = await prisma.property.findMany({
+    where: {
+      status: "AVAILABLE",
+      city: { not: "" }
+    },
+    select: { city: true },
+    distinct: ["city"],
+    orderBy: { city: "asc" }
+  });
+
+  return rows.map((row) => row.city.trim()).filter(Boolean);
+}
+
+export function parsePropertyTypeParam(value?: string): PropertyType | undefined {
+  if (!value) return undefined;
+  const normalized = value.trim().toLowerCase();
+
+  if (normalized === "flat") return PropertyType.FLAT;
+  if (normalized === "villa") return PropertyType.VILLA;
+  if (normalized === "plot" || normalized === "land") return PropertyType.PLOT;
+  if (normalized === "commercial") return PropertyType.COMMERCIAL;
+
+  return undefined;
 }

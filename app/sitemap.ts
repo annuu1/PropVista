@@ -13,6 +13,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticPaths = [
     "",
+    "/buy",
+    "/rent",
+    "/projects",
     "/properties",
     "/contact",
     "/seo/jaipur-real-estate",

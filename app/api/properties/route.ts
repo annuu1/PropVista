@@ -8,10 +8,12 @@ import { propertySchema } from "@/lib/validations";
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const q = searchParams.get("q") || undefined;
+  const city = searchParams.get("city") || undefined;
 
   const properties = await prisma.property.findMany({
     where: {
       status: "AVAILABLE",
+      ...(city ? { city: { equals: city, mode: "insensitive" } } : {}),
       ...(q
         ? {
             OR: [

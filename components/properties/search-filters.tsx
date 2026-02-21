@@ -12,6 +12,7 @@ export function SearchFilters() {
   const searchParams = useSearchParams();
 
   const [q, setQ] = useState(searchParams.get("q") || "");
+  const [city, setCity] = useState(searchParams.get("city") || "");
   const [type, setType] = useState(searchParams.get("type") || "");
   const [minPrice, setMinPrice] = useState(searchParams.get("minPrice") || "");
   const [maxPrice, setMaxPrice] = useState(searchParams.get("maxPrice") || "");
@@ -21,6 +22,7 @@ export function SearchFilters() {
     e.preventDefault();
     const params = new URLSearchParams();
     if (q) params.set("q", q);
+    if (city) params.set("city", city);
     if (type) params.set("type", type);
     if (minPrice) params.set("minPrice", minPrice);
     if (maxPrice) params.set("maxPrice", maxPrice);
@@ -29,8 +31,9 @@ export function SearchFilters() {
   };
 
   return (
-    <form onSubmit={submit} className="glass-panel grid gap-3 rounded-2xl p-4 md:grid-cols-6">
+    <form onSubmit={submit} className="glass-panel grid gap-3 rounded-2xl p-4 md:grid-cols-7">
       <Input placeholder="Jagatpura, Jaipur" value={q} onChange={(e) => setQ(e.target.value)} className="md:col-span-2" />
+      <Input placeholder="City (e.g. Jaipur)" value={city} onChange={(e) => setCity(e.target.value)} />
       <select value={type} onChange={(e) => setType(e.target.value)} className="rounded-md border border-brand-100 px-3 py-2 text-sm">
         <option value="">Type</option>
         {Object.values(PropertyType).map((value) => (

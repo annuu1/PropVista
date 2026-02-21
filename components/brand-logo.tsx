@@ -5,9 +5,13 @@ type BrandLogoProps = {
   compact?: boolean;
   href?: Route;
   className?: string;
+  tone?: "dark" | "light";
 };
 
-export function BrandLogo({ compact = false, href = "/", className = "" }: BrandLogoProps) {
+export function BrandLogo({ compact = false, href = "/", className = "", tone = "dark" }: BrandLogoProps) {
+  const titleColor = tone === "light" ? "text-white" : "text-brand-900";
+  const subtitleColor = tone === "light" ? "text-slate-300" : "text-brand-600";
+
   const content = (
     <>
       <svg
@@ -24,8 +28,8 @@ export function BrandLogo({ compact = false, href = "/", className = "" }: Brand
       </svg>
       {!compact && (
         <span className="flex flex-col leading-tight">
-          <span className="text-lg font-bold tracking-tight text-brand-900">PropVista</span>
-          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-600">Jaipur</span>
+          <span className={`text-lg font-bold tracking-tight ${titleColor}`}>PropVista</span>
+          <span className={`text-xs font-semibold uppercase tracking-[0.16em] ${subtitleColor}`}>Jaipur</span>
         </span>
       )}
     </>

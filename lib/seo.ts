@@ -82,3 +82,23 @@ export const localBusinessSchema = {
   telephone: "+91-98765-43210",
   url: SITE_URL
 };
+
+export function buildFacetCanonicalPath({
+  basePath,
+  params,
+  allowlist
+}: {
+  basePath: string;
+  params: Record<string, string | undefined>;
+  allowlist: string[];
+}) {
+  const canonicalParams = new URLSearchParams();
+
+  allowlist.forEach((key) => {
+    const value = params[key];
+    if (value) canonicalParams.set(key, value);
+  });
+
+  const query = canonicalParams.toString();
+  return query ? `${basePath}?${query}` : basePath;
+}

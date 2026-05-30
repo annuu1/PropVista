@@ -19,7 +19,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
-        <meta name="google-site-verification" content="CBy9i2_ff891bdqKze64mg2OYR_aOFVRTF4-01jGcB4" />
+        <meta name="google-site-verification" content="Q0qv7myrwEVis_n1DgwZ-CNrkY1UFvHowxfMNs-7F0I" />
       </head>
       <body>
         <Providers>

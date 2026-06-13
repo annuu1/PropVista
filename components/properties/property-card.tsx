@@ -3,7 +3,6 @@ import { BedDouble, MapPin, Maximize2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { FavoriteButton } from "@/components/properties/favorite-button";
-import { Badge } from "@/components/ui/badge";
 import { formatINR } from "@/lib/utils";
 
 type PropertyCardProps = {

@@ -18,7 +18,7 @@ export function SearchFilters() {
   const [maxPrice, setMaxPrice] = useState(searchParams.get("maxPrice") || "");
   const [bhk, setBhk] = useState(searchParams.get("bhk") || "");
   const [intent, setIntent] = useState(searchParams.get("intent") || "");
-  const [possession, setPossession] = useState(searchParams.get("possession") || "");
+  const possession = searchParams.get("possession") || "";
 
   const submit = (e: FormEvent) => {
     e.preventDefault();

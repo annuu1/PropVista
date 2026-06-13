@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { BarChart3, Building2, Clock3, Database, MapPin, Search, SlidersHorizontal, TrainFront, Users, ChevronDown, ChevronUp } from "lucide-react";
-import { AnimatedStat } from "@/components/home/animated-stat";
+import { BarChart3, Clock3, MapPin, Search, SlidersHorizontal, TrainFront, ChevronDown, ChevronUp } from "lucide-react";
 
 export function Hero() {
   const router = useRouter();
@@ -14,7 +13,7 @@ export function Hero() {
     { label: "Buy", value: "buy" },
     { label: "Rent", value: "rent" },
     { label: "Projects", value: "projects" }
-  ];
+  ] as const;
 
   const [activeTab, setActiveTab] = useState<"buy" | "rent" | "projects">("buy");
   const [query, setQuery] = useState("");
@@ -98,7 +97,7 @@ export function Hero() {
               <button
                 key={tab.value}
                 type="button"
-                onClick={() => setActiveTab(tab.value as any)}
+                onClick={() => setActiveTab(tab.value)}
                 className={`relative rounded-t-xl px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-all duration-200 ${
                   activeTab === tab.value
                     ? "bg-slate-950/75 text-white border-t border-x border-white/10"

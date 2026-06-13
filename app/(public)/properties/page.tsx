@@ -38,7 +38,9 @@ export default async function PropertiesPage({
     type: params.type as PropertyType | undefined,
     minPrice: params.minPrice ? Number(params.minPrice) : undefined,
     maxPrice: params.maxPrice ? Number(params.maxPrice) : undefined,
-    bhk: params.bhk ? Number(params.bhk) : undefined
+    bhk: params.bhk ? Number(params.bhk) : undefined,
+    intent: params.intent as "buy" | "rent" | "projects" | undefined,
+    possession: params.possession as "new-launches" | "under-construction" | "ready-to-move" | undefined
   });
 
   const headingCity = params.city?.trim() || "Jaipur";

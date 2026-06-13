@@ -79,7 +79,7 @@ export const localBusinessSchema = {
     postalCode: "302017",
     addressCountry: "IN"
   },
-  telephone: "+91-98765-43210",
+  telephone: "+91-9376965381",
   url: SITE_URL
 };
 

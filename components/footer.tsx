@@ -19,8 +19,8 @@ export function Footer() {
         </div>
         <div>
           <h4 className="font-semibold text-white">Contact</h4>
-          <p className="mt-3 text-sm text-slate-300">+91-98765-43210</p>
-          <p className="text-sm text-slate-300">hello@propvista.in</p>
+          <p className="mt-3 text-sm text-slate-300">+91-9376965381</p>
+          <p className="text-sm text-slate-300">avninaina223@gmail.com</p>
         </div>
         <div>
           <h4 className="font-semibold text-white">Address</h4>

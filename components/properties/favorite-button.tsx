@@ -8,7 +8,10 @@ export function FavoriteButton({ propertyId }: { propertyId: string }) {
   const { data: session } = useSession();
   const router = useRouter();
 
-  async function toggleFavorite() {
+  async function toggleFavorite(e: React.MouseEvent) {
+    e.preventDefault(); // Prevent navigating to property detail page when clicked
+    e.stopPropagation();
+
     if (!session?.user) {
       router.push("/login");
       return;
@@ -24,8 +27,12 @@ export function FavoriteButton({ propertyId }: { propertyId: string }) {
   }
 
   return (
-    <button onClick={toggleFavorite} aria-label="Toggle favorite" className="rounded-full border border-brand-100 p-2 text-brand-700 hover:bg-brand-50">
-      <Heart className="h-4 w-4" />
+    <button
+      onClick={toggleFavorite}
+      aria-label="Toggle favorite"
+      className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900/60 border border-white/20 text-white shadow backdrop-blur-md transition-all duration-300 hover:bg-white hover:text-red-500 hover:scale-110 active:scale-95"
+    >
+      <Heart className="h-4.5 w-4.5 transition-colors" />
     </button>
   );
 }

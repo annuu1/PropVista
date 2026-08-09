@@ -100,13 +100,23 @@ export function HeaderUserMenu({ isLoggedIn, userName, isAdmin = false }: Header
           <div className="mt-2 space-y-1">
             {isLoggedIn ? (
               <>
+                {isAdmin && (
+                  <Link
+                    href="/admin"
+                    role="menuitem"
+                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
+                  >
+                    <User className="h-4 w-4 text-slate-500" />
+                    Admin Panel
+                  </Link>
+                )}
                 <Link
-                  href={isAdmin ? "/admin" : "/favorites"}
+                  href="/dashboard"
                   role="menuitem"
                   className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
                 >
                   <User className="h-4 w-4 text-slate-500" />
-                  My Account
+                  My Dashboard
                 </Link>
                 <Link
                   href="/favorites"

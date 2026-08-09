@@ -41,7 +41,9 @@ type UploadedImage = {
   alt: string;
 };
 
-export function PropertyForm({ initial }: { initial?: PropertyFormValues }) {
+import type { Route } from "next";
+
+export function PropertyForm({ initial, returnUrl = "/admin/properties" }: { initial?: PropertyFormValues, returnUrl?: Route }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -149,7 +151,7 @@ export function PropertyForm({ initial }: { initial?: PropertyFormValues }) {
       return;
     }
 
-    router.push("/admin/properties");
+    router.push(returnUrl as Route);
     router.refresh();
   }
 

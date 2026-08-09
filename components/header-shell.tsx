@@ -112,7 +112,7 @@ export function HeaderShell({ locations, sessionUser }: HeaderShellProps) {
               <Heart className="h-4 w-4" />
             </Link>
 
-            <Link href="/contact" className="rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500">
+            <Link href="/dashboard/properties/new" className="rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500">
               List Property Free
             </Link>
 

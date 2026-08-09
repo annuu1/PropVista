@@ -21,11 +21,21 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
 
 export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await getSession();
-  if (!session?.user || session.user.role !== Role.ADMIN) {
+  if (!session?.user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   const { id } = await params;
+
+  if (session.user.role !== Role.ADMIN) {
+    const existing = await prisma.property.findUnique({
+      where: { id },
+      select: { creatorId: true }
+    });
+    if (!existing || existing.creatorId !== session.user.id) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
+    }
+  }
   const payload = await request.json();
   const parsed = propertySchema.safeParse(payload);
 
@@ -79,11 +89,22 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
 
 export async function DELETE(_: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await getSession();
-  if (!session?.user || session.user.role !== Role.ADMIN) {
+  if (!session?.user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   const { id } = await params;
+
+  if (session.user.role !== Role.ADMIN) {
+    const existing = await prisma.property.findUnique({
+      where: { id },
+      select: { creatorId: true }
+    });
+    if (!existing || existing.creatorId !== session.user.id) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
+    }
+  }
+
   await prisma.property.delete({ where: { id } });
   return NextResponse.json({ ok: true });
 }

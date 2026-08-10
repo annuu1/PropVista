@@ -10,9 +10,11 @@ import { Input } from "@/components/ui/input";
 export default function RegisterPage() {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setLoading(true);
     const formData = new FormData(event.currentTarget);
 
     const response = await fetch("/api/register", {
@@ -28,6 +30,7 @@ export default function RegisterPage() {
     if (!response.ok) {
       const data = await response.json();
       setError(data.error || "Unable to register");
+      setLoading(false);
       return;
     }
 
@@ -43,7 +46,9 @@ export default function RegisterPage() {
           <Input name="email" type="email" placeholder="Email" required />
           <Input name="password" type="password" placeholder="Password" required />
           {error && <p className="text-sm text-red-600">{error}</p>}
-          <Button className="w-full" type="submit">Create Account</Button>
+          <Button className="w-full" type="submit" disabled={loading}>
+            {loading ? "Creating Account..." : "Create Account"}
+          </Button>
           <p className="text-sm text-brand-700">
             Already have an account? <Link href="/login" className="font-semibold text-brand-900">Login</Link>
           </p>

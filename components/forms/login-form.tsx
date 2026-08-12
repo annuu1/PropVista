@@ -14,9 +14,11 @@ export default function LoginForm() {
   const searchParams = useSearchParams();
   const next = searchParams.get("next") || "/";
   const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setLoading(true);
     const formData = new FormData(event.currentTarget);
     const response = await signIn("credentials", {
       email: formData.get("email"),
@@ -26,6 +28,7 @@ export default function LoginForm() {
 
     if (response?.error) {
       setError("Invalid credentials");
+      setLoading(false);
       return;
     }
 
@@ -44,7 +47,9 @@ export default function LoginForm() {
         <Input name="email" type="email" placeholder="Email" required />
         <Input name="password" type="password" placeholder="Password" required />
         {error && <p className="text-sm text-red-600">{error}</p>}
-        <Button className="w-full" type="submit">Login</Button>
+        <Button className="w-full" type="submit" disabled={loading}>
+          {loading ? "Logging in..." : "Login"}
+        </Button>
         {process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED === "true" && (
           <Button
             className="w-full"

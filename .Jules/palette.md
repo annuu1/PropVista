@@ -1,0 +1,1 @@
+## 2023-10-27 - [Login Form Loading State] **Learning:** Adding a loading state to forms prevents multiple submissions and provides immediate feedback. **Action:** Always consider adding loading states to forms that trigger asynchronous actions.

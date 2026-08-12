@@ -14,9 +14,11 @@ export default function LoginForm() {
   const searchParams = useSearchParams();
   const next = searchParams.get("next") || "/";
   const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setIsLoading(true);
     const formData = new FormData(event.currentTarget);
     const response = await signIn("credentials", {
       email: formData.get("email"),
@@ -26,6 +28,7 @@ export default function LoginForm() {
 
     if (response?.error) {
       setError("Invalid credentials");
+      setIsLoading(false);
       return;
     }
 
@@ -41,16 +44,22 @@ export default function LoginForm() {
     <div className="rounded-2xl border border-brand-100 bg-white p-6">
       <h1 className="text-2xl font-bold">Login</h1>
       <form className="mt-5 space-y-3" onSubmit={handleSubmit}>
-        <Input name="email" type="email" placeholder="Email" required />
-        <Input name="password" type="password" placeholder="Password" required />
+        <Input name="email" type="email" placeholder="Email" required disabled={isLoading} />
+        <Input name="password" type="password" placeholder="Password" required disabled={isLoading} />
         {error && <p className="text-sm text-red-600">{error}</p>}
-        <Button className="w-full" type="submit">Login</Button>
+        <Button className="w-full" type="submit" disabled={isLoading}>
+          {isLoading ? "Logging in..." : "Login"}
+        </Button>
         {process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED === "true" && (
           <Button
             className="w-full"
             type="button"
             variant="outline"
-            onClick={() => signIn("google", { callbackUrl: next })}
+            onClick={() => {
+              setIsLoading(true);
+              signIn("google", { callbackUrl: next });
+            }}
+            disabled={isLoading}
           >
             Continue with Google
           </Button>

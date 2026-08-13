@@ -1,1 +1,4 @@
 ## 2026-08-10 - Add Loading State to Auth Forms\n**Learning:** Found that auth forms were missing loading states, allowing potential double submissions and causing confusion on slow networks.\n**Action:** Always verify asynchronous form submissions have disabled loading states and visual feedback.
+## 2024-05-18 - Missing Feedback on Destructive Actions
+**Learning:** Found that destructive actions (like deleting a property) lacked loading states and feedback, which can lead to users repeatedly clicking the button during the async operation. It also lacked keyboard focus indicators.
+**Action:** Always wrap async destructive actions in a loading state (`isDeleting`), disable the button during the operation, change the label to reflect the ongoing action (e.g., "Deleting..."), and ensure adequate keyboard accessibility (`focus-visible:ring-2`).

@@ -1,1 +1,4 @@
 ## 2026-08-10 - Add Loading State to Auth Forms\n**Learning:** Found that auth forms were missing loading states, allowing potential double submissions and causing confusion on slow networks.\n**Action:** Always verify asynchronous form submissions have disabled loading states and visual feedback.
+## 2024-08-26 - Async Action Feedback Consistency
+**Learning:** Asynchronous actions like delete buttons across the dashboard previously lacked feedback states, leading to potential duplicate submissions and user confusion during API latency.
+**Action:** When adding destructive async actions (like delete), always implement a loading state (`isDeleting`), disable the button, provide visual text feedback (e.g., "Deleting..."), and apply proper interactive states (`hover`, `focus-visible`, `disabled`) using existing Tailwind classes.

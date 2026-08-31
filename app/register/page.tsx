@@ -42,9 +42,18 @@ export default function RegisterPage() {
       <div className="rounded-2xl border border-brand-100 bg-white p-6">
         <h1 className="text-2xl font-bold">Create Account</h1>
         <form className="mt-5 space-y-3" onSubmit={handleSubmit}>
-          <Input name="name" placeholder="Full Name" required />
-          <Input name="email" type="email" placeholder="Email" required />
-          <Input name="password" type="password" placeholder="Password" required />
+          <div className="space-y-1">
+            <label htmlFor="name" className="text-sm font-medium">Full Name</label>
+            <Input id="name" name="name" placeholder="Full Name" required />
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="email" className="text-sm font-medium">Email</label>
+            <Input id="email" name="email" type="email" placeholder="Email" required />
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="password" className="text-sm font-medium">Password</label>
+            <Input id="password" name="password" type="password" placeholder="Password" required />
+          </div>
           {error && <p className="text-sm text-red-600">{error}</p>}
           <Button className="w-full" type="submit" disabled={loading}>
             {loading ? "Creating Account..." : "Create Account"}

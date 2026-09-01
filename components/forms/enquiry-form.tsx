@@ -47,15 +47,35 @@ export function EnquiryForm({ propertyId }: { propertyId?: string }) {
   return (
     <form className="space-y-3 rounded-2xl border border-brand-100 bg-white p-5" onSubmit={onSubmit}>
       <h3 className="text-lg font-semibold">Request Property Call Back</h3>
-      <Input name="name" placeholder="Full Name" required />
-      {fieldErrors.name?.[0] && <p className="text-xs text-red-600">{fieldErrors.name[0]}</p>}
-      <Input type="email" name="email" placeholder="Email Address" required />
-      {fieldErrors.email?.[0] && <p className="text-xs text-red-600">{fieldErrors.email[0]}</p>}
-      <Input name="phone" placeholder="Phone Number" required />
-      {fieldErrors.phone?.[0] && <p className="text-xs text-red-600">{fieldErrors.phone[0]}</p>}
-      <Textarea name="message" placeholder="Tell us your requirement" rows={4} required />
-      {fieldErrors.message?.[0] && <p className="text-xs text-red-600">{fieldErrors.message[0]}</p>}
-      <Button type="submit" className="w-full" disabled={loading}>
+      <div className="space-y-1">
+        <label htmlFor="name" className="text-sm font-medium">
+          Full Name <span className="text-red-500">*</span>
+        </label>
+        <Input id="name" name="name" placeholder="Full Name" required />
+        {fieldErrors.name?.[0] && <p className="text-xs text-red-600">{fieldErrors.name[0]}</p>}
+      </div>
+      <div className="space-y-1">
+        <label htmlFor="email" className="text-sm font-medium">
+          Email Address <span className="text-red-500">*</span>
+        </label>
+        <Input id="email" type="email" name="email" placeholder="Email Address" required />
+        {fieldErrors.email?.[0] && <p className="text-xs text-red-600">{fieldErrors.email[0]}</p>}
+      </div>
+      <div className="space-y-1">
+        <label htmlFor="phone" className="text-sm font-medium">
+          Phone Number <span className="text-red-500">*</span>
+        </label>
+        <Input id="phone" name="phone" placeholder="Phone Number" required />
+        {fieldErrors.phone?.[0] && <p className="text-xs text-red-600">{fieldErrors.phone[0]}</p>}
+      </div>
+      <div className="space-y-1">
+        <label htmlFor="message" className="text-sm font-medium">
+          Message <span className="text-red-500">*</span>
+        </label>
+        <Textarea id="message" name="message" placeholder="Tell us your requirement" rows={4} required />
+        {fieldErrors.message?.[0] && <p className="text-xs text-red-600">{fieldErrors.message[0]}</p>}
+      </div>
+      <Button type="submit" className="w-full mt-2" disabled={loading}>
         {loading ? "Sending..." : "Send Enquiry"}
       </Button>
       {message && <p className="text-sm text-brand-700">{message}</p>}

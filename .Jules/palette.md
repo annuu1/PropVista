@@ -1,1 +1,5 @@
 ## 2026-08-10 - Add Loading State to Auth Forms\n**Learning:** Found that auth forms were missing loading states, allowing potential double submissions and causing confusion on slow networks.\n**Action:** Always verify asynchronous form submissions have disabled loading states and visual feedback.
+
+## 2023-10-07 - Add loading state & accessibility to Delete Property Button
+**Learning:** Destructive async actions in this Next.js app (like property deletion) initially lacked visual feedback during the API call, potentially leading to user confusion or multiple API submissions. Additionally, buttons that perform generic actions (like "Delete") benefit from explicit `aria-label`s to give screen-reader users complete context (e.g., "Delete property").
+**Action:** When implementing destructive API actions tied to buttons, immediately use `useState` for an `isDeleting` loading state, update the button text to show active progress ("Deleting..."), disable the button while loading (`disabled={isDeleting}` with `disabled:opacity-50 disabled:cursor-not-allowed`), and always provide a descriptive `aria-label`.

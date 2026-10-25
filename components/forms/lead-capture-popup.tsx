@@ -81,8 +81,18 @@ export function LeadCapturePopup() {
         </div>
 
         <form onSubmit={submitLead} className="mt-4 space-y-3">
-          <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Name (optional)" />
-          <Input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="10-digit mobile number" required />
+          <div>
+            <label htmlFor="lead-name" className="mb-1 block text-sm font-medium text-brand-900">
+              Name <span className="text-gray-500 font-normal text-xs ml-1">(Optional)</span>
+            </label>
+            <Input id="lead-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Enter your name" />
+          </div>
+          <div>
+            <label htmlFor="lead-phone" className="mb-1 block text-sm font-medium text-brand-900">
+              Mobile Number <span className="text-red-500" aria-hidden="true">*</span>
+            </label>
+            <Input id="lead-phone" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Enter your 10-digit mobile number" required />
+          </div>
           {error && <p className="text-sm font-medium text-red-600">{error}</p>}
           {success && <p className="text-sm font-medium text-green-700">{success}</p>}
           <div className="flex gap-2">

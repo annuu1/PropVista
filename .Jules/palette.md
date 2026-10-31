@@ -1,1 +1,4 @@
 ## 2026-08-10 - Add Loading State to Auth Forms\n**Learning:** Found that auth forms were missing loading states, allowing potential double submissions and causing confusion on slow networks.\n**Action:** Always verify asynchronous form submissions have disabled loading states and visual feedback.
+## 2025-02-28 - Explicit Labels for Authentication Forms
+**Learning:** Relied on placeholders without associated labels causes screen readers to have insufficient context, degrading the accessibility of the core authentication flow. Adding `htmlFor` combined with `aria-hidden` required asterisks creates robust accessibility while keeping a clean aesthetic.
+**Action:** Always include explicitly associated `<label>` components with `htmlFor` alongside standard input fields, especially for crucial conversion/authentication forms.

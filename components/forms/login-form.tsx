@@ -44,8 +44,18 @@ export default function LoginForm() {
     <div className="rounded-2xl border border-brand-100 bg-white p-6">
       <h1 className="text-2xl font-bold">Login</h1>
       <form className="mt-5 space-y-3" onSubmit={handleSubmit}>
-        <Input name="email" type="email" placeholder="Email" required />
-        <Input name="password" type="password" placeholder="Password" required />
+        <div>
+          <label htmlFor="email" className="block text-sm font-medium text-brand-900 mb-1">
+            Email <span aria-hidden="true" className="text-red-500">*</span>
+          </label>
+          <Input id="email" name="email" type="email" placeholder="Email" required />
+        </div>
+        <div>
+          <label htmlFor="password" className="block text-sm font-medium text-brand-900 mb-1">
+            Password <span aria-hidden="true" className="text-red-500">*</span>
+          </label>
+          <Input id="password" name="password" type="password" placeholder="Password" required />
+        </div>
         {error && <p className="text-sm text-red-600">{error}</p>}
         <Button className="w-full" type="submit" disabled={loading}>
           {loading ? "Logging in..." : "Login"}

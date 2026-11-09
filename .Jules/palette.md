@@ -1,1 +1,4 @@
 ## 2026-08-10 - Add Loading State to Auth Forms\n**Learning:** Found that auth forms were missing loading states, allowing potential double submissions and causing confusion on slow networks.\n**Action:** Always verify asynchronous form submissions have disabled loading states and visual feedback.
+## 2026-08-11 - Explicit Labels for Inputs
+**Learning:** Found that relying solely on placeholders for input fields, especially in auth forms, is a known accessibility issue as screen readers cannot identify the inputs without explicitly associated `<label>` elements.
+**Action:** Always ensure inputs have explicitly associated `<label>` elements using `htmlFor` and `id`, with block-level styling and visible indicators (like red asterisks) for required fields. Use `aria-hidden="true"` on these indicators to prevent noisy screen reader announcements.
